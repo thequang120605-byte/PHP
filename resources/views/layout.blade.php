@@ -7,7 +7,8 @@
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <link rel="icon" type="image/png" href="{{ asset('images/logo-huit.png') }}">
 </head>
-<body>
+<body class="{{ request()->is('/') || auth()->guest() ? 'public-experience' : 'app-experience' }}">
+<a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a>
 <aside class="sidebar">
     <a class="brand" href="/">
         <img class="brand-logo" src="{{ asset('images/logo-huit.png') }}" alt="Logo HUIT">
@@ -201,6 +202,10 @@
 <div class="shell">
     <header>
         <div class="topbar-portal">
+            @if(request()->is('/') || auth()->guest())
+                <img src="{{ asset('images/logo-huit.png') }}" alt="Logo HUIT" style="width:34px;height:34px;object-fit:contain;">
+                <strong style="margin-left:-4px;color:#102a50;">HUIT EventPass</strong>
+            @endif
             <span class="live-indicator"></span>
             <span>Cổng hoạt động sinh viên HUIT</span>
         </div>
@@ -291,7 +296,7 @@
         </div>
     </header>
 
-    <main>
+    <main id="main-content">
         @if(session('success'))
             <div class="alert success" role="status">{{ session('success') }}</div>
         @endif
@@ -331,6 +336,20 @@ document.addEventListener('DOMContentLoaded', function () {
         document.addEventListener('click', function (e) {
             if (!menu.contains(e.target) && e.target !== btn) {
                 menu.classList.remove('show');
+            }
+
+            const stage = document.getElementById('event-pass-stage');
+            const pass = document.getElementById('event-pass-3d');
+            if (stage && pass && window.matchMedia('(pointer: fine)').matches) {
+                stage.addEventListener('mousemove', function (event) {
+                    const rect = stage.getBoundingClientRect();
+                    const x = (event.clientX - rect.left) / rect.width - 0.5;
+                    const y = (event.clientY - rect.top) / rect.height - 0.5;
+                    pass.style.transform = `rotate(-9deg) rotateY(${(-12 + x * 16).toFixed(2)}deg) rotateX(${(4 - y * 12).toFixed(2)}deg)`;
+                });
+                stage.addEventListener('mouseleave', function () {
+                    pass.style.transform = 'rotate(-9deg) rotateY(-12deg) rotateX(4deg)';
+                });
             }
         });
     }

@@ -30,7 +30,13 @@ class AuthController extends Controller
 
     public function register(Request $r)
     {
-        $d = $r->validate(['name' => 'required|string|max:100', 'student_code' => ['required', 'regex:/^[0-9]{8,15}$/', 'unique:users,student_code'], 'class_name' => 'required|string|max:50', 'email' => 'required|email|max:255|unique:users,email', 'password' => ['required', 'confirmed', Password::min(10)->letters()->numbers()]]);
+        $d = $r->validate([
+            'name' => 'required|string|max:100|regex:/^[\pL\pM .\'-]+$/u',
+            'student_code' => ['required', 'regex:/^[0-9]{8,15}$/', 'unique:users,student_code'],
+            'class_name' => 'required|string|max:50|regex:/^[\pL\pM0-9 ._-]+$/u',
+            'email' => 'required|email|max:255|unique:users,email',
+            'password' => ['required', 'confirmed', Password::min(10)->letters()->numbers()],
+        ]);
         $d['role'] = 'student';
         $d['is_active'] = true;
         $u = User::create($d);
@@ -53,8 +59,8 @@ class AuthController extends Controller
     {
         $u = $r->user();
         $d = $r->validate([
-            'name' => 'required|string|max:100',
-            'class_name' => 'required|string|max:50',
+            'name' => 'required|string|max:100|regex:/^[\pL\pM .\'-]+$/u',
+            'class_name' => 'required|string|max:50|regex:/^[\pL\pM0-9 ._-]+$/u',
         ]);
         $u->update($d);
 

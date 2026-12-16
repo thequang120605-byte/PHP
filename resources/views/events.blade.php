@@ -1,91 +1,59 @@
 @extends('layout')
 
 @section('content')
-<!-- Banner lớn (Hero Section - Deep Navy to Cyan Gradient + 3D Glass Card) -->
-<section class="hero">
+<section class="hero editorial-hero">
     <div class="hero-content">
         <div class="hero-badge-pill">
             <span class="pulse-dot"></span>
-            <span>Học kỳ II · 2025-2026 · Đại học Công Thương TP.HCM</span>
+            <span>HỌC KỲ II · 2025–2026</span>
         </div>
-        <h1>Hành trình sinh viên<br>bắt đầu từ một hoạt động.</h1>
-        <p>Khám phá các chuyên đề học thuật, ngày hội công nghệ, giải đấu thể thao và chiến dịch tình nguyện.<br>Đăng ký giữ chỗ minh bạch, xác nhận QR khép kín và tích lũy điểm rèn luyện chính thức.</p>
-        
+        <p class="hero-kicker">TRƯỜNG ĐẠI HỌC CÔNG THƯƠNG TP.HCM</p>
+        <h1>Một tấm vé.<br><em>Ngàn trải nghiệm.</em></h1>
+        <p class="hero-description">Khám phá hoạt động, giữ chỗ tham dự và tích lũy điểm rèn luyện trong một hành trình duy nhất.</p>
         <div class="hero-actions">
-            <a class="btn-hero" href="#events">
-                Khám phá sự kiện ngay
-                <svg style="width: 16px; height: 16px;" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3" />
-                </svg>
+            <a class="btn-hero" href="#events">Khám phá sự kiện
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             @auth
-                <a class="btn-hero-secondary" href="/my-points">
-                    📊 Bảng tiến độ ĐRL
-                    <svg style="width: 15px; height: 15px;" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25" />
-                    </svg>
-                </a>
+                <a class="btn-hero-secondary" href="/my-registrations">Vé của tôi</a>
             @else
-                <a class="btn-hero-secondary" href="/login">
-                    🔑 Đăng nhập MSSV
-                    <svg style="width: 15px; height: 15px;" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
-                    </svg>
-                </a>
+                <a class="btn-hero-secondary" href="/login">Đăng nhập MSSV</a>
             @endauth
         </div>
-
-        <div class="hero-highlights">
-            <div class="hero-highlight-item">
-                <span>🎯</span>
-                <span>Chuẩn 5 nhóm tiêu chí ĐRL</span>
-            </div>
-            <div class="hero-highlight-item">
-                <span>⚡</span>
-                <span>Điểm danh QR 15s tự đổi</span>
-            </div>
-            <div class="hero-highlight-item">
-                <span>🎫</span>
-                <span>Vé điện tử gắn định danh MSSV</span>
-            </div>
-            <div class="hero-highlight-item">
-                <span>🛡️</span>
-                <span>Chống vượt trần tự động</span>
-            </div>
-        </div>
     </div>
-
-    <!-- 3D Glassmorphism Ticket Card -->
-    <div class="ticket-3d">
-        <div class="ticket-3d-header">
-            <span>HUIT EVENTS</span>
-            <span style="font-size: 13px;">✦</span>
+    <div class="event-pass-stage" id="event-pass-stage" aria-label="Mẫu vé điện tử minh họa">
+        <div class="pass-shadow"></div>
+        <div class="event-pass-3d" id="event-pass-3d">
+            <div class="event-pass-main">
+                <div class="event-pass-brand">
+                    <img src="{{ asset('images/logo-huit.png') }}" alt="Logo HUIT">
+                    <span>HUIT EVENTPASS</span>
+                </div>
+                <div class="event-pass-copy">
+                    <small>THẺ TRẢI NGHIỆM</small>
+                    <strong>BEYOND<br>THE CLASSROOM</strong>
+                </div>
+                <div class="event-pass-code">
+                    <span>MINH HỌA · KHÔNG DÙNG ĐIỂM DANH</span>
+                    <b>HUIT · 2026</b>
+                </div>
+            </div>
+            <div class="event-pass-stub">
+                <div class="stub-qr" aria-hidden="true">
+                    <svg viewBox="0 0 72 72">
+                        <rect width="72" height="72" rx="4" fill="#fff"/>
+                        <rect x="5" y="5" width="20" height="20" rx="2" fill="#111827"/>
+                        <rect x="9" y="9" width="12" height="12" fill="#fff"/>
+                        <rect x="47" y="5" width="20" height="20" rx="2" fill="#111827"/>
+                        <rect x="51" y="9" width="12" height="12" fill="#fff"/>
+                        <rect x="5" y="47" width="20" height="20" rx="2" fill="#111827"/>
+                        <rect x="9" y="51" width="12" height="12" fill="#fff"/>
+                        <path d="M31 7h8v8h-8zm12 10h8v8h-8zM31 29h10v10H31zm16 14h8v8h-8zM31 51h8v8h-8zm16 10h16v6H47z" fill="#111827"/>
+                    </svg>
+                </div>
+                <span>MẪU · 000000</span>
+            </div>
         </div>
-        <div class="ticket-3d-qr">
-            <!-- Inline SVG QR Code chuẩn -->
-            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect width="80" height="80" fill="#ffffff"/>
-                <!-- Finders -->
-                <rect x="6" y="6" width="22" height="22" rx="3" stroke="#0f172a" stroke-width="3"/>
-                <rect x="12" y="12" width="10" height="10" fill="#0f172a"/>
-                <rect x="52" y="6" width="22" height="22" rx="3" stroke="#0f172a" stroke-width="3"/>
-                <rect x="58" y="12" width="10" height="10" fill="#0f172a"/>
-                <rect x="6" y="52" width="22" height="22" rx="3" stroke="#0f172a" stroke-width="3"/>
-                <rect x="12" y="58" width="10" height="10" fill="#0f172a"/>
-                <!-- Matrix dots -->
-                <rect x="36" y="10" width="8" height="8" fill="#0f172a"/>
-                <rect x="34" y="24" width="6" height="6" fill="#0f172a"/>
-                <rect x="44" y="34" width="8" height="8" fill="#0f172a"/>
-                <rect x="16" y="36" width="6" height="6" fill="#0f172a"/>
-                <rect x="36" y="44" width="6" height="6" fill="#0f172a"/>
-                <rect x="54" y="40" width="8" height="8" fill="#0f172a"/>
-                <rect x="64" y="54" width="6" height="6" fill="#0f172a"/>
-                <rect x="40" y="62" width="8" height="8" fill="#0f172a"/>
-                <rect x="56" y="64" width="6" height="6" fill="#0f172a"/>
-            </svg>
-        </div>
-        <b>YOUR PASS</b>
-        <small>NEXT EXPERIENCE · 2026</small>
     </div>
 </section>
 
@@ -127,6 +95,38 @@
         </div>
     </div>
 </div>
+
+@if($events->isNotEmpty())
+@php $featured = $events->first(); @endphp
+<section class="featured-editorial" id="featured">
+    <div class="featured-copy">
+        <span class="eyebrow">SỰ KIỆN NỔI BẬT</span>
+        <h2>{{ $featured->title }}</h2>
+        <p>{{ \Illuminate\Support\Str::limit(strip_tags($featured->description), 150) }}</p>
+        <div class="featured-meta">
+            <span>{{ $featured->starts_at->timezone('Asia/Ho_Chi_Minh')->format('d/m · H:i') }}</span>
+            <span>{{ $featured->venue }}</span>
+            <strong>+{{ $featured->proposed_points }} ĐRL</strong>
+        </div>
+        <a class="btn" href="/events/{{ $featured->id }}">Xem chi tiết sự kiện →</a>
+    </div>
+    <a class="featured-poster c{{ $featured->category_id % 4 }}" href="/events/{{ $featured->id }}">
+        @if($featured->poster_url)
+            <img src="{{ $featured->poster_url }}" alt="Poster {{ $featured->title }}" loading="lazy" onerror="this.remove()">
+        @else
+            <div class="featured-poster-fallback">
+                <span>{{ mb_substr($featured->category->name, 0, 1) }}</span>
+                <strong>{{ $featured->category->name }}</strong>
+                <small>HUIT EVENTPASS</small>
+            </div>
+        @endif
+        <span class="featured-date">
+            <strong>{{ $featured->starts_at->timezone('Asia/Ho_Chi_Minh')->format('d') }}</strong>
+            <small>THÁNG {{ $featured->starts_at->timezone('Asia/Ho_Chi_Minh')->format('m') }}</small>
+        </span>
+    </a>
+</section>
+@endif
 
 <!-- Phần Tìm kiếm & Danh sách sự kiện -->
 <div class="heading" id="events">
@@ -206,7 +206,11 @@
     @forelse($events as $e)
         <article class="card">
             <a class="cover c{{ $e->category_id % 4 }}" href="/events/{{ $e->id }}">
-                <img src="{{ $e->poster_url }}" alt="Poster {{ $e->title }}" loading="lazy" onerror="this.style.opacity='0'">
+                @if($e->poster_url)
+                    <img src="{{ $e->poster_url }}" alt="Poster {{ $e->title }}" loading="lazy" onerror="this.remove()">
+                @else
+                    <span class="cover-fallback" aria-hidden="true">{{ mb_substr($e->category->name, 0, 1) }}</span>
+                @endif
                 <div class="cover-gradient-mask"></div>
                 <b class="cover-category">{{ $e->category->name }}</b>
 

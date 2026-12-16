@@ -21,7 +21,14 @@
 
 <div class="detail">
     <section class="panel">
-        <img class="poster" src="{{ $e->poster_url }}" alt="Poster {{ $e->title }}" onerror="this.style.display='none'">
+        @if($e->poster_url)
+            <img class="poster" src="{{ $e->poster_url }}" alt="Poster {{ $e->title }}" onerror="this.remove()">
+        @else
+            <div class="poster poster-fallback" role="img" aria-label="Ảnh minh họa danh mục {{ $e->category->name }}">
+                <span>{{ mb_substr($e->category->name, 0, 1) }}</span>
+                <strong>{{ $e->category->name }}</strong>
+            </div>
+        @endif
 
         <h2>Về hoạt động</h2>
         <p class="prose">{{ $e->description }}</p>

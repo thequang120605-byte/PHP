@@ -27,6 +27,16 @@ class AttendanceService
         return app()->runningUnitTests() ? 15 : 120;
     }
 
+    private function sanitizeCsvCell(string $value): string
+    {
+        $trimmed = ltrim($value, " \t\r\n");
+        if ($trimmed !== '' && preg_match('/^[=+\-@]/u', $trimmed) === 1) {
+            return "'".$value;
+        }
+
+        return $value;
+    }
+
     public function open(Event $event, User $actor, ?string $reason = null): AttendanceSession
     {
         $this->authorizeOperator($event, $actor);
@@ -167,7 +177,7 @@ class AttendanceService
                 $rowCount = max(1, count($lines));
             }
 
-            fputcsv($fp, [
+            $row = [
                 $rowCount,
                 $c->completed_at?->timezone('Asia/Ho_Chi_Minh')->format('d/m/Y H:i:s') ?? now()->format('d/m/Y H:i:s'),
                 $u->student_code ?? '',
@@ -177,7 +187,8 @@ class AttendanceService
                 $e->title,
                 'Quét mã QR trực tiếp (2 phút)',
                 $s->id,
-            ]);
+            ];
+            fputcsv($fp, array_map(fn ($value) => $this->sanitizeCsvCell((string) $value), $row));
             fclose($fp);
         }
 
@@ -219,7 +230,7 @@ class AttendanceService
             $idx = 1;
             foreach ($completions as $comp) {
                 $u = $comp->user;
-                fputcsv($fp, [
+                $row = [
                     $idx++,
                     $comp->completed_at?->timezone('Asia/Ho_Chi_Minh')->format('d/m/Y H:i:s') ?? '',
                     $u?->student_code ?? '',
@@ -229,7 +240,8 @@ class AttendanceService
                     $e->title,
                     'Quét mã QR trực tiếp (2 phút)',
                     $comp->attendance_session_id ?? '',
-                ]);
+                ];
+                fputcsv($fp, array_map(fn ($value) => $this->sanitizeCsvCell((string) $value), $row));
             }
             fclose($fp);
         }

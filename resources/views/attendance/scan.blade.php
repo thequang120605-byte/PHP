@@ -261,17 +261,45 @@ function renderAttendees(d) {
         const emptyRow = document.getElementById('row-empty');
         if (emptyRow) emptyRow.remove();
 
-        tbody.innerHTML = d.recent_scans.map(s => `
-            <tr style="border-bottom: 1px solid #f1f5f9;">
-                <td style="padding: 10px 12px; color: #64748b; font-variant-numeric: tabular-nums;">${s.time}</td>
-                <td style="padding: 10px 12px; font-weight: 600; color: #0f172a;">${s.student_code || '---'}</td>
-                <td style="padding: 10px 12px; color: #0f172a;">${s.name}</td>
-                <td style="padding: 10px 12px; color: #64748b;">${s.class_name || '---'}</td>
-                <td style="padding: 10px 12px; text-align: right;">
-                    <span class="badge green" style="font-size: 11px;">Đã quét QR</span>
-                </td>
-            </tr>
-        `).join('');
+        tbody.replaceChildren();
+        d.recent_scans.forEach(function (scan) {
+            const row = document.createElement('tr');
+            row.style.borderBottom = '1px solid #f1f5f9';
+
+            const values = [
+                scan.time || '',
+                scan.student_code || '---',
+                scan.name || 'Sinh viên',
+                scan.class_name || '---',
+                null,
+            ];
+
+            values.forEach(function (value, index) {
+                const cell = document.createElement('td');
+                cell.style.padding = '10px 12px';
+                if (index === 0) {
+                    cell.style.color = '#64748b';
+                    cell.style.fontVariantNumeric = 'tabular-nums';
+                } else if (index === 1) {
+                    cell.style.fontWeight = '600';
+                    cell.style.color = '#0f172a';
+                } else if (index === 2) {
+                    cell.style.color = '#0f172a';
+                } else if (index === 3) {
+                    cell.style.color = '#64748b';
+                } else {
+                    cell.style.textAlign = 'right';
+                    const badge = document.createElement('span');
+                    badge.className = 'badge green';
+                    badge.style.fontSize = '11px';
+                    badge.textContent = 'Đã quét QR';
+                    cell.appendChild(badge);
+                }
+                if (index < 4) cell.textContent = value;
+                row.appendChild(cell);
+            });
+            tbody.appendChild(row);
+        });
     }
 }
 

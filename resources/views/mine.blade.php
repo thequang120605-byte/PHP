@@ -3,49 +3,49 @@
 @section('title', 'Đăng ký của tôi')
 
 @section('content')
-<div class="page-heading">
-    <small class="eyebrow">DẤU MỐC CỦA BẠN</small>
-    <h1>Đăng ký của tôi</h1>
-    <p class="muted">Phiếu xác nhận giữ chỗ và lịch sử tham gia sự kiện được lưu trữ bảo đảm đối soát.</p>
+<div class="page-heading wallet-heading">
+    <small class="eyebrow">HUIT DIGITAL WALLET</small>
+    <h1>Vé của tôi</h1>
+    <p class="muted">Toàn bộ phiếu tham dự và trạng thái điểm danh của bạn.</p>
 </div>
 
-<div class="panel table-wrap">
-    <table>
-        <thead>
-            <tr>
-                <th>Sự kiện</th>
-                <th>Thời gian đăng ký (VN)</th>
-                <th>Trạng thái chỗ</th>
-                <th style="text-align: right;">Thao tác</th>
-            </tr>
-        </thead>
-        <tbody>
-            @forelse($registrations as $r)
-                <tr>
-                    <td style="font-weight: 600; color: #0f172a;">{{ $r->event->title }}</td>
-                    <td>{{ $r->submitted_at ? $r->submitted_at->timezone('Asia/Ho_Chi_Minh')->format('d/m/Y H:i:s') : 'N/A' }}</td>
-                    <td>
-                        @if($r->status === 'confirmed')
-                            <span class="badge green">Đã xác nhận</span>
-                        @elseif($r->status === 'waitlist')
-                            <span class="badge warning">Danh sách chờ #{{ $r->waitlist_position }}</span>
-                        @else
-                            <span class="badge danger">Đã hủy</span>
-                        @endif
-                    </td>
-                    <td style="text-align: right;">
-                        <a class="btn secondary btn-sm" href="/registrations/{{ $r->id }}">Xem phiếu →</a>
-                    </td>
-                </tr>
-            @empty
-                <tr>
-                    <td colspan="4" style="text-align: center; padding: 32px; color: #64748b;">
-                        Bạn chưa đăng ký sự kiện nào. <a href="/" style="font-weight: 600;">Khám phá sự kiện ngay →</a>
-                    </td>
-                </tr>
-            @endforelse
-        </tbody>
-    </table>
+<div class="wallet-grid">
+    @forelse($registrations as $r)
+        <article class="wallet-ticket {{ $r->status }}">
+            <div class="wallet-ticket-main">
+                <div class="wallet-ticket-top">
+                    <img src="{{ asset('images/logo-huit.png') }}" alt="Logo HUIT">
+                    <span>{{ $r->event->starts_at->timezone('Asia/Ho_Chi_Minh')->format('d/m/Y') }}</span>
+                </div>
+                <div>
+                    <small>{{ $r->event->category->name ?? 'HOẠT ĐỘNG HUIT' }}</small>
+                    <h2>{{ $r->event->title }}</h2>
+                </div>
+                <div class="wallet-ticket-meta">
+                    <span>{{ $r->event->venue }}</span>
+                    <strong>+{{ $r->event->proposed_points }} ĐRL</strong>
+                </div>
+            </div>
+            <div class="wallet-ticket-side">
+                @if($r->status === 'confirmed')
+                    <span class="wallet-status confirmed">Đã xác nhận</span>
+                @elseif($r->status === 'waitlist')
+                    <span class="wallet-status waitlist">Chờ #{{ $r->waitlist_position }}</span>
+                @else
+                    <span class="wallet-status cancelled">Đã hủy</span>
+                @endif
+                <code>{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($r->reference, 0, 12)) }}</code>
+                <a href="/registrations/{{ $r->id }}">Mở vé →</a>
+            </div>
+        </article>
+    @empty
+        <div class="empty-wallet">
+            <span class="eyebrow">DIGITAL WALLET</span>
+            <h2>Ví vé đang trống</h2>
+            <p>Bạn chưa đăng ký sự kiện nào.</p>
+            <a class="btn" href="/">Khám phá sự kiện</a>
+        </div>
+    @endforelse
 </div>
 
 <div class="pagination">
